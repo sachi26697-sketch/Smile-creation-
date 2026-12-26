@@ -26,3 +26,4 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:54px 18px calc
  #prices .plans{display:grid;grid-template-columns:repeat(5,1fr)}.plans p{display:block;border:0;border-right:1px solid var(--edge);padding:20px 20px 24px}.plans p:last-child{border:0}.plans b{display:block;font-size:58px;margin-top:6px}.pack{padding:28px 34px}}
 @media(min-width:760px) and (max-width:1050px){.cards article:nth-child(n+3){grid-column:span 3}.cards article:nth-child(5){grid-column:span 6}}
 @media(min-width:760px) and (max-width:900px){.arc{height:47vw}}
+.newin{display:inline-block;background:#e8323c;color:#fff;font:700 11px/1 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;vertical-align:middle;margin-left:6px;transform:rotate(-3deg)}
