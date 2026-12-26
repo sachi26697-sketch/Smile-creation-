@@ -1,6 +1,8 @@
 // Shared by every design: small DOM helpers, confetti, photos and the write-back box.
 // Text always goes in with textContent, never as HTML, so nothing a customer types can run as code.
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// FNV-1a, 32-bit: tiny and synchronous. The gate code is a surprise, not a vault — see the editor copy.
+export function hashGate(s) { const str = String(s); let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
 export const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
 export const rnd = (a, b) => a + Math.random() * (b - a);
 export function h(sel, props, ...kids) {
@@ -27,7 +29,7 @@ export function tools(d, api) {
   const list = k => (Array.isArray(t[k]) ? t[k] : []).map(x => typeof x === 'string' ? fill(x, t) : Array.isArray(x) ? x.map(y => fill(y, t)) : x).filter(x => Array.isArray(x) ? x.some(Boolean) : x);
   const pics = k => (Array.isArray(t[k]) ? t[k] : []).filter(p => p && file(p.src) && (api.edit || api.demo || !isSample(p.src))).map(p => ({ src: file(p.src), cap: fill(p.cap, t), sample: isSample(p.src), pos: +p.pos >= 0 && p.pos != null ? +p.pos : null }));
   const img = (p, cls, props) => h('img' + (cls || ''), { src: p.src, alt: p.cap || '', loading: 'lazy', decoding: 'async', draggable: false, ...(p.pos != null && { css: { 'object-position': `${p.pos}% ${p.pos}%` } }), ...props });
-  const show = (e, f) => { if (api.edit || calm || !('IntersectionObserver' in window)) { e.classList.add('in'); f?.(); return e; }
+  const show = (e, f) => { [...e.children].forEach((c, i) => c.style.setProperty('--d', (i * 90) + 'ms')); if (api.edit || calm || !('IntersectionObserver' in window)) { e.classList.add('in'); f?.(); return e; }
     new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); e.classList.add('in'); f?.(); } }, { threshold: .18, rootMargin: '0px 0px -6% 0px' }).observe(e); return e; };
   const part = (id, sel, ...kids) => { const e = h(sel, ...kids); e.dataset.part = id; return on(id) || api.edit && on(id) ? show(e) : null; };
   return { t, on, val, tx, list, pics, img, show, part };
